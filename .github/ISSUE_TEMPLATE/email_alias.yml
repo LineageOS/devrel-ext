@@ -1,0 +1,16 @@
+name: Email alias request
+description: Request @lineageos.org email alias
+body:
+  - type: input
+    attributes:
+      label: Alias
+      placeholder: "me@lineageos.org"
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: "Destination"
+      placeholder: "me@gmail.com"
+    validations:
+      required: true
