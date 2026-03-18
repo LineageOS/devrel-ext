@@ -1,5 +1,6 @@
 ---
 name: Invite request
-about: Request invite
+about: Request user invitations
 ---
-* Discord: <Discord username>, GitHub: <GitHub username>, Email: <Email address>.
+* Discord: <Discord username>, GitHub: <GitHub username>, Email: <Email address>
+  * Reason: <fill in>
