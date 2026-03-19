@@ -15,7 +15,6 @@ jobs:
 
     steps:
     - uses: actions/checkout@v6
-    - run: pip install requests
     - run: ./check_reminders.py
       env:
         GITHUB_REPOSITORY: ${{ github.repository }}

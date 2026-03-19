@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 from datetime import datetime, timedelta, timezone
+import json
 import os
-import requests
+import urllib.parse
+import urllib.request
 
 GITHUB_REPOSITORY = os.environ["GITHUB_REPOSITORY"]
 GITHUB_TOKEN = os.environ["GITHUB_TOKEN"]
@@ -15,23 +17,41 @@ KNOWN_LABELS = {
 }
 
 
+def api_request(method: str, endpoint: str, data: dict = {}):
+    url = f"https://api.github.com/{endpoint}"
+
+    if method == "GET":
+        url += f"?{urllib.parse.urlencode(data)}"
+        data = bytes()
+    else:
+        data = json.dumps(data).encode()
+
+    with urllib.request.urlopen(
+        urllib.request.Request(
+            url,
+            data,
+            headers={"Authorization": f"Bearer {GITHUB_TOKEN}"},
+            method=method,
+        )
+    ) as f:
+        return json.loads(f.read())
+
+
 def post_comment(issue_number: int, body: str):
-    requests.post(
-        f"https://api.github.com/repos/{GITHUB_REPOSITORY}/issues/{issue_number}/comments",
-        headers={"Authorization": f"Bearer {GITHUB_TOKEN}"},
-        json={"body": body},
+    api_request(
+        "POST",
+        f"repos/{GITHUB_REPOSITORY}/issues/{issue_number}/comments",
+        {"body": body},
     )
 
 
 def list_labels(issue_number: int):
-    data = requests.get(
-        f"https://api.github.com/repos/{GITHUB_REPOSITORY}/issues/{issue_number}/timeline",
-        headers={"Authorization": f"Bearer {GITHUB_TOKEN}"},
-    ).json()
-
     issue_labels = {}
 
-    for x in data:
+    for x in api_request(
+        "GET",
+        f"repos/{GITHUB_REPOSITORY}/issues/{issue_number}/timeline",
+    ):
         event = x["event"]
 
         if event == "labeled":
@@ -43,20 +63,20 @@ def list_labels(issue_number: int):
 
 
 def remove_label(issue_number: int, name: str):
-    requests.delete(
-        f"https://api.github.com/repos/{GITHUB_REPOSITORY}/issues/{issue_number}/labels/{name}",
-        headers={"Authorization": f"Bearer {GITHUB_TOKEN}"},
+    api_request(
+        "DELETE",
+        f"repos/{GITHUB_REPOSITORY}/issues/{issue_number}/labels/{name}",
     )
 
 
 def open_issue_numbers():
     return [
         x["number"]
-        for x in requests.get(
-            f"https://api.github.com/repos/{GITHUB_REPOSITORY}/issues",
-            headers={"Authorization": f"Bearer {GITHUB_TOKEN}"},
-            data={"state": "open", "per_page": 100},
-        ).json()
+        for x in api_request(
+            "GET",
+            f"repos/{GITHUB_REPOSITORY}/issues",
+            {"state": "open", "per_page": 100},
+        )
     ]
 
 
