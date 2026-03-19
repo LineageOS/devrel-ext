@@ -1,0 +1,22 @@
+name: check_reminders
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check_reminders:
+    runs-on: ubuntu-slim
+
+    steps:
+    - uses: actions/checkout@v6
+    - run: pip install requests
+    - run: ./check_reminders.py
+      env:
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
