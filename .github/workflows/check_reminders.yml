@@ -12,6 +12,7 @@ permissions:
 jobs:
   check_reminders:
     runs-on: ubuntu-slim
+    timeout-minutes: 1
 
     steps:
     - uses: actions/checkout@v6
