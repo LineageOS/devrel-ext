@@ -1,6 +1,7 @@
 ---
 name: Permission request
 about: Request user permissions/group modifications
+labels: [permission-request]
 ---
 * Gerrit: <Gerrit Account Email Address>
   * Group(s): <fill in>

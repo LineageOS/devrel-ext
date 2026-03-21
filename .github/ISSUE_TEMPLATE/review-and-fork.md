@@ -1,6 +1,7 @@
 ---
 name: Review submission and fork
 about: Request submission review and fork repositories
+labels: [review/fork]
 ---
 Please review and fork the following repositories to the LineageOS organization:
 * URL: <URL to pass to git clone>, upstream branch/tag: <fill in>, Lineage branch: <fill in>.

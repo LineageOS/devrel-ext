@@ -1,5 +1,6 @@
 name: Email alias request
 description: Request @lineageos.org email alias
+labels: [email-address]
 body:
   - type: input
     attributes:
