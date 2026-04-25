@@ -9,4 +9,4 @@ labels: [permission-request]
 
 * Required Sign-Offs:
   * Users: <Please "@" tag existing maintainers/relevant parties for their sign-off>
-    * Please indicate approval by commenting ":thumbsup:" on this issue. 
+    * Please indicate approval by reacting with a ":thumbsup:" on this issue. 
