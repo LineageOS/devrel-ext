@@ -2,7 +2,7 @@ name: check_reminders
 
 on:
   schedule:
-    - cron: '0 * * * *'
+    - cron: '9 * * * *'
   workflow_dispatch:
 
 permissions:
